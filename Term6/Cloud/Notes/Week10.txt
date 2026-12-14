@@ -1,0 +1,128 @@
+What is a container?
+A standardized unit of software that packages everything an
+application need to run quickly reliably. This includes:
+- Application code
+- Runtime engine
+- System Tools
+- System Libraries
+
+Bare Metal
+- Run directly on physical servers operating system.
+- Application compete for resources and hardware costs.
+
+VM
+- Virtualization platform that allows multiple machines to run on one server.
+- Each VM has its own guest OS, application and libraries. Improves isolation
+    but more maintenance. 
+
+Containers
+- Share its the host operating system instead of individual guest OS.
+- Makes it: Lightweight, efficient, portable and fast to deploy.
+
+What is Docker?
+Docker is a lightweight container virtualization platform that provides tools to create, store, manage and run containers.
+- Also integrates with automated build, testing and deployment pipelines.
+
+Docker is a platform. Containers is what runs on the platform.
+Benefits:
+- Portability: Applications can run consistently across compatible development, testing and prod environments.
+- Immutable Artifact: Application code and dependencies are packed into a single, unchanging image. Updates are
+    delivered by building a new image.
+- Simultaneous application versions: Different application versions with different dependencies can run at the same time
+- Faster development and deployment.
+- Better Resource Utilization: Containers share the OS, reducing the overhead 
+    associated with separate guests operating systems.
+
+What does immutable mean? Means something can't be modified in place.
+
+5 Docker components:
+1. Dockerfile - Plain text file containing instructions to create an image
+2. Docker image - Read only template used to create containers. Contains: application, runtime, libraries adn dependencies.
+3. Docker Container - A runnable instance of an image.
+4. Container layer - A thin read/write layer added on top of the read-only image layers.
+5. Container Registry - A location used to store and distribute container images. Registries can be public or private.
+
+Image layer vs container layers:
+Docker images consist of multiple read only layers. When a container is created, Docker adds a writable container layer on top.
+
+Multiple containers from one image:
+If container A modifies a file in its writable layer, it does not modify the original image or the other containers writeable layers.
+This is how multiple independent application instances can be created from the same image.
+
+Dockerfile instructions
+The six instructions:
+FROM - Specifies the base image
+RUN - Executes commands when building the image
+COPY - Copies files into the image
+ADD - Adds files into the image with additional capabilities
+EXPOSE - Documents the port the application listens on
+CMD - Specifies the default command when a container starts
+
+RUN vs CMD: RUN prepares the application while CMD starts the application.
+
+Commands to know:
+docker build - Builds an image from Dockerfile
+docker images - list locally available images
+docker push - upload an image to a registry 
+docker tag - assign a tag to an image
+docker rmi - removes an image
+docker commit - creates a new image from container changes
+
+docker run - creates and launches a container from an image
+docker ps - list running containers
+docker stop - stop running a container
+docker start - start an existing stopped container
+docker rm - remove a container 
+docker update - update container config
+
+docker logs - view container log output
+docker port - list container port mappings
+docker inspect - view detailed container information
+docker exec - execute a command inside a running container
+
+-p 8080:80 - First port is host port and second is container port
+
+Monolithic architecture:
+The entire application is built and deployed as one unit. (Contains: Auth, shopping cart, shipping and payment)
+
+Microservice architecture:
+An application is divided into smaller, independent services, each responsible for a particular function.
+
+6 Microservice design principals:
+Decentralized, evolutionary design - Each service can use suitable technologies and evolve separately.
+Smart endpoints, dumb pipes - Business logic belongs within services rather than the communication infrastructure.
+Independent products, not projects - Services are independently maintained and their dependencies can be packaged together. 
+Designed for failure - Services should be designed to tolerate failures
+Disposable - Containers can be removed and replaced quickly
+Development and production parity - Development, testing and production environments remain consistent.
+
+Container Orchestration
+Automates the management of containers at scale.
+- Scheduling : when a container should start and stop
+- Placement : Where containers run
+- Integration : Connecting containers with other services
+
+5 AWS services
+ECR (Elastic Container Registry): 
+- Fully managed container image registry.
+- Stores and distributes Docker images.
+- Supports encryption at rest, IAM integration, scalability and high availability
+
+ECS (Elastic Container Service):
+- Fully managed container orchestration service.
+- Manages, schedules, and scales containers across clusters.
+- Can launch containers using Fargate or EC2
+
+EKS (Elastic Kubernetes Service):
+- Managed service for running Kubernetes on AWS
+- Compatible with Kubernetes and designed to provide a secure managed environment.
+
+Fargate:
+- Serverless computer for containers
+- Runs containers without requiring you to provision or manage underlying EC2 servers.
+
+EC2 (Elastic Compute Cloud):
+- Virtual Servers that can host containers.
+- Provides greater control over the underlying infrastructure but requires more server management.
+
+ECR stores the images, ECS manages the containers, Fargate or EC2 provides the computing resources to run them.

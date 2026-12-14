@@ -1,0 +1,135 @@
+SQS = Simple Queue Service
+Fully managed AWS service that temp stores messages in a queue until
+    another application is ready to process them.
+Producer (sends messages) -> SQS (Stores messages) -> Consumer (Processes messages)
+
+Why use it?
+Decoupling: Applications work independently 
+Fault Tolerance: If the consumer crashes, messages remain in queue until 
+    processed or expired.
+Scalability: Automatically handles increasing message volumes.
+Asynchronous Processing: The producer doesn't need to wait for the consumer
+Fully Managed: AWS manages the underlying infrastructure.
+
+Standard vs FIFO
+Amazon offers two types of queues.
+
+Standard (default)
+Message sent -> Possible message received.
+1234 -> 21432 (can arrive order or be duplicated)
+
+FIFO Queue (first in first out)
+1234 -> 1234 (order is preserved)
+
+Feature     Standard            FIFO
+Delivery    At least once       Exactly-once Processing
+Ordering    Best Effort         Guaranteed within a group
+Duplicates  Possible            Deduplicated sends
+Throughput  Nearly unlimited    More limited
+Default     Yes                 No
+
+Standard: Image resizing, video processing, independent database entries.
+FIFO: Banking transactions, credit card transactions, student registry
+
+Standard: Speed and volume
+FIFO: Order and Deduplicated
+
+SQS Message lifecycle
+1. SendMessage: The producer sends a message to the queue. SQS returns MessageID
+2. ReceiveMessage: The consumer polls the queue, retrieves a message and receives
+    a receiptHandle. The messages becomes temp invisible
+3. Process: The consumer performs the requested task.
+4. DeleteMessage: After successful processing, the consumer deletes the message.
+
+MessageId - Identifies the message.
+ReceiptHandle - Used to delete a received message
+MD5 Hash - Verifies the message integrity
+Message Body - Contains the actual data
+Polling - Checking the queue for messages
+
+ReceiveMessage can retrieve up to 10 messages. Receiving a message does not Delete it.
+
+Visibility Timeout: When a consumer receives a message, SQS temporarily hides it from
+    other consumers, giving the original consumer time to process it.
+
+Default visibility is 30 seconds. If the consumer crashes or fails to delete the message
+    before the timeout expires, it becomes visible again.
+
+Dead-letter queue (DLQ)
+What happens if a message keeps failing?
+Instead of retrying indefinitely, SQS can move it into a separate queue called a 
+    dead-letter queue for investigation.
+
+Source Queue -> Failed Retries -> DLQ
+
+Short polling vs long polling
+Polling: Consumer checks the SQS queue for available messages.
+
+Short polling: Checks only a subset of SQS servers and returns immediately, even if no
+    messages are found. WaitTimeSeconds=0.
+
+Long Polling: Queries all SQS servers and waits for messages to become available, 
+    reducing unnecessary empty responses. WaitTimeSeconds > 0.
+
+Feature             Short Polling       Long Polling
+Servers Checked     Subset              All
+Wait Time           0 seconds           Greater than 0
+Responses           Immediate           Waits for messages or timeout
+Empty Responses     More common         Less common
+API Costs           Potentially Higher  Potentially Lower
+
+Long polling has a maximum wait time of 20 seconds.
+
+SNS = Simple Notification Service
+A fully managed messaging service that uses the publish/subscribe model to distribute
+    messages or multiple subscribers
+
+Unlike SQS, SNS pushes messages to subscribers
+
+SQS pull model:
+Producer -> SQS Queue <- Consumer
+
+SNS Push model:
+Publisher -> SNS Topic -> Email/Lambda/SQS Queue
+
+SQS                                 SNS
+Queue                               Topic
+Producer                            Publisher
+Consumer                            Subscriber
+Pull                                Push
+Distributes tasks among workers     Broadcasts copies to subscribers
+Background Processing               Notification and event distribution
+
+Fanout combines SNS and SQS to distribute the same message to multiple queues
+Fanout -> SNS topic -> Shipping (SQS Queue) / Inventory (SQS Queue) / Payment (SQS Queue)
+
+SNS operations and message filtering
+
+SNS API operation       Purpose
+CreateTopic             Creates a topic and returns its ARN
+Subscribe               Requests a subscription to a topic
+ConfirmSubscription     Verifies the subscriber's intent
+Publish                 Sends a message to subscribers
+DeleteTopic             Deletes a topic and its subscriptions
+
+ARN - Amazon Resource Name. Uniquely identifies an AWS Resource
+
+SQS - SendMessage
+SNS - Publish
+
+Message filtering
+By default, SNS distributes messages to all subscribers. However, subscribers
+    can have filter policies so they receive only relevant messages.
+
+Subscriber types:
+A2A (application to application)    A2P (Application to person)
+Lambda                              Email
+SQS                                 SMS
+HTTP/HTTPS                          Mobile Push Notifications
+Kinesis Data Firehose
+
+Failed SNS deliveries:
+If a subscriber is unavailable, SNS retries delivery according to its delivery policy.
+    When retries are exhausted, the message is discarded or sent to a configured
+    dead-letter queue.
+

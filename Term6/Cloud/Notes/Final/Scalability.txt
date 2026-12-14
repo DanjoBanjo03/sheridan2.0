@@ -1,0 +1,19 @@
+Scalability, Elasticity, High Availability and Fault Tolerance
+Scalability: The ability of a system to handle increased workloads
+    by adding resources.
+    
+    - Vertical scaling (scale up): Increase the power of an existing
+        server by adding CPU or RAM.
+    - Horizontal scaling (Scale out): Increase capacity by adding more
+        server or instances.
+
+Elasticity: The ability to dynamically increase and decrease resources
+    based on demand. Eg. EC2 Auto scaling
+
+High Availability: Designing a system to minimize downtime and keep
+    services accessible. Eg. Multiple EC2 instances across AZ behind a 
+    Elastic Load Balancer.
+
+Fault tolerance: The ability of a system, to continue operating despite
+    component failures, ideally without interruption.
+

@@ -1,0 +1,32 @@
+Caching 
+Caching is the process of temporarily storing a copy of data so 
+    that future requests can be servers faster without repeatedly accessing the original source.
+Term to understand:
+Cache - A high-speed, temporary storage layer containing copies of data
+Origin - The original source of data
+TTL - Time to live, how long a cache remains fresh
+
+Cache hit vs Cache miss
+Cache miss: The request data is not available as a fresh cached copy. The cache retrieves
+ it from the origin and returns it to the client and can store a copy for future requests.
+Cache hit: The requested data is already available and fresh in the cache. It is returned 
+ directly without accessing the origin.
+
+Stale data is cached data that may no longer reflect the current data at origin
+
+The 4 caching layers:
+Client-Side Cache: Browser / HTTP Cache-control - Images stored in the user's browser
+Edge Cache: Amazon CloudFront - Content cached close to users globally
+In-memory cache: Amazon ElastiCache - User sessions and application configuration
+Database cache: Amazon ElastiCache - Frequently accessed database query results.
+
+CDN (Content Delivery Network)
+Globally distributed system of caching servers that delivers content closer to users.
+get cache nearby server
+
+CloudFront:
+CloudFront is AWS's fast, secure content delivery network service that delivers data, videos, 
+ applications and APIs to customers globally with low latency and high transfer speeds.
+
+User request -> DNS -> Edge location -> Origin -> Content Delivered
+

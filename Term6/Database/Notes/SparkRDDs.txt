@@ -1,0 +1,141 @@
+Spark - Is an analytics engine for big data
+ - Independent of hadoop and MapReduce
+ - It does not use MapReduce to process data
+ - It is often used to analyze data stored in HDFS
+ - It generally performs faster than mapReduce because it keeps working
+    data sets in memory.
+
+RDD
+Resilient Distributed Dataset
+Collection of elements partitioned across a cluster that can be 
+    processed in parallel
+
+Resilient: Lost partitions can be recreated from their source.
+Distributed: Data is partitioned across the cluster
+Dataset: Collection of data elements
+
+Three ways to create an RDD:
+ - Reading an existing file
+ - Applying a transformation to an existing RDD
+ - Parallelizing an in-memory Collection
+
+Transformations vs actions:
+Transformation          Action
+Produces another RDD    Generates a result
+Lazy execution          Invoked immediately
+map()                   collect()
+reduceByKey()           foreach()
+mapValues()             saveAsTextFile()
+join()
+
+Lazy evaluation means transformations are only executed when an action
+    requires their resulting RDDs
+
+Narrow vs Wide transformations
+Narrow transformation: Processes data from the same input partition. 
+    No shuffle.
+Wide Transformation: Can require data from multiple partitions or nodes.
+    Requires shuffling for reduceByKey()
+
+Jobs, DAGs, stages, and tasks
+DAG = Directed Acyclic Graph
+
+Term        Meaning
+Job         Spark processing operation
+DAG         Graph representing the processing flow
+Stage       Group of tasks
+Task        Work performed on an RDD partition
+Shuffle     Redistribution of data between partitions
+
+A new stage beings whenever a shuffle is required
+
+Caching and lab concepts
+Function        Purpose
+cache()         Optimize reuse of an RDD
+textFile()      Creates an RDD fromm a file
+parallelize()   Creates an RDD from a Collection
+reduceByKey()   Combines values sharing the same key
+join()          Joins two RDDs by key
+mapValues()     Transforms values without changing keys
+collect()       Retrieves results
+try/catch       Handles exceptions during mapping
+
+Spark vs MapReduce
+Feature                 Spark           MapReduce
+Working data            In memory       Writes to disk
+Performance             faster          slower
+processing structure    DAG of stages   Map and Reduce
+Flexibility             More general    more limited
+
+Datasets
+A dataset is a distributed collection of data, similar to an RDD
+    but at a higher level of abstraction.
+
+Important properties:
+ - Strongly typed: Type mismatches are detected at compile time
+ - Uses special encoders instead of Java serialization
+ - Encoders allow some operation on data in byte form without
+    deserializing it into objects.
+ - Supports SparkSQL and functional programming.
+ - Available in Java and Scala
+ - Created using to DS()
+
+DataFrames
+Distributed datasets organized into named columns, similar to relational
+    database table.
+
+Important Properties:
+ - Distributed across the cluster.
+ - Not strongly typed.
+ - Type-related errors in untyped operations are discovered at runtime
+ - Available in Java, Scala, Python, and R
+ - Represented as Dataset of Rows in Java and Scala
+ - Created using toDF()
+
+Dataset VS DataFrame
+Feature                 Dataset     DataFrame
+Distributed             Yes         Yes
+Strongly typed          Yes         No
+Typed-operation errors  compile     runtime
+SparkSQL                Yes         Yes
+Java                    Yes         Yes
+Scala                   Yes         Yes
+Python                  No          Yes
+R                       No          Yes
+Conversion method       toDS()      toDF()
+
+Dataset = Type Safety
+DataFrame = Named columns
+
+DataFrame sources and operations
+
+DataFrames can be created from RDDs, Hive tables, databases through 
+    JDBC, and files such as ORC, JSON, CSV, Text, Avro, and binary.
+
+DataFrames and Datasets share the same untyped operations.
+
+To execute SQL against a DataFrame, you create a view from it and then
+    execute SQL SELECT statements against that view.
+
+Parquet is an open-source, column-oriented data file format.
+Its advantages include efficient storage, retrieval, compression and 
+    partitioning.
+
+Row Group: Horizontal group of Rows
+Column chunk: Data for one column within a row group
+Page: Subdivision of column chunk
+File Metadata: stored in footer
+Page MetaData: Stored at the beginning of each Page
+
+Advantages of Parquet pruning: Pruning means skipping unnecessary data
+    to improve query performance.
+
+ Partition pruning -> Skips unnecessary partitions
+ Column pruning -> Skip unnecessary columns
+ Row group pruning -> Skips unnecessary row groups using statistics
+ Compression -> Reduces storage using similar data types.
+
+Bloom Filters:
+Determines wether a value: Definitely does not exist or maybe exists.
+
+describe().show() Display summary statistics 

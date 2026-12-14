@@ -1,0 +1,38 @@
+S3 Object Operations
+PUT     Uploads an object
+GET     Retrieve an object
+DELETE  Remove an object
+
+PUT operation:
+There are two ways to upload object to S3
+
+PUT operation:
+Single upload - Uploads the entire objects in a single operation.
+Multipart upload: Divides an object into smaller parts that can be 
+    uploaded in parallel and assembled by S3.
+
+Important upload limits
+Over 100MB - Multipart recommended
+Up to 5 GB - Single PUT supported
+Over 5 GB - Multipart required
+5 TB - Maximum object size stated in lecture
+
+GET Operation:
+Two retrieval options:
+Complete object: Retrieves the entire file.
+Byte-range retrieval: Retrieves only a specified portion of the file.
+
+DELETE operation:
+Removes an object, behavior depends on wether versioning is enabled.
+Versioning      Normal DELETE behavior
+Disabled        Permanently removes the object
+Enabled         Creates a delete marker while retaining previous versions
+
+S3 Versioning:
+Unversioned: Previous versions are not retained
+Enabled: Multiple versions are retained
+Suspended: Existing versions remain, but normal creation of uniquely
+    identified versions is suspended.
+
+Once enables, cannot be returned to unversioned. Storage and costs more.
+

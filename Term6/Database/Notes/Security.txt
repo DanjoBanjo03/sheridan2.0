@@ -1,0 +1,123 @@
+Authentication in Hadoop - Determines who the user is
+
+Two version of identifying client processes:
+- Simple: The host OS is responsible for authenticating the client 
+    using passwords
+- Kerberos: Uses kerberos creds
+
+Superuser:
+- The user who started the NameNode (eg. Hadoopuser)
+- Does not get checked for any permissions.
+
+Permission models:
+Hadoop supports two permission models:
+- Traditional POSIX model : Portable Operating System Interface
+- Access Control Lists (ACLs)
+
+Permission Types:
+HDFS uses a permission model to Linux. Three categories of users:
+- Owner: The user who owns the file or directory
+- Group: Users who belong to the assigned group
+- Others: Everyone else
+
+Permission - Files - Directories
+Read  -  Read contents  -  List contents
+Write  -  Write or append  -  Create or delete files and Directories
+Execute  -  Ignored  -  Traverse/Access Directories
+
+Permissions
+4 - Read
+2 - Write
+1 - Execute
+
+Number  -  Symbol  -  Permissions
+0           ---       None
+1           --x       Execute
+2           -w-       Write
+3           -wx       Write, Execute
+4           r--       Read
+5           r-x       Read, Execute
+6           rw-       Read, Write
+7           rwx       All
+
+Eg. 750
+Owner  -  Group  -  Others
+rwx       r-x       ---
+rwxr-x---
+
+Command  -  Purpose
+chmod       Change permissions
+chown       Change Owner
+chgrp       Change Group
+-R          Apply changes recursively
+
+Permission Precedence
+Hadoop Permission order: Owner -> Group -> Others
+
+Parent Directory Permissions:
+Even if you own a file, you cannot access it without execute permission
+    on its parent directories
+
+Read + Execute: List directory contents
+Write + Execute: Create or delete files within a directory,
+    under ordinary permission rules
+Execute: Traverse the directory
+Execute on a directory + read on a file: Read that file, assuming access
+    through all ancestor directories.
+
+ACLs provide fine grained access control, allowing you to assign 
+    permissions to specific users and groups without relying on the 
+    existing organization for users into groups
+
+POSIX vs ACL
+POSIX: Same group permissions -> everyone has the same permissions
+ACL: Individual permissions -> daniel (rwx) john (r-x) alex (---)
+
+Enabling ACLs
+Through hdfs-site.xml configuration file on the NameNode server.
+
+ACL Commands
+Command     Purpose
+getfacl     Display ACL permissions
+setfacl -m  Add or Modify an ACL entry
+setfacl -x  Remove a specific ACL entry
+setfacl -b  Remove all except base ACL entries
+setfacl -k  Remove defaults ACLs
+-R          Apply recursively
+
+"+" indicates extended ACL
+
+ACL Mask limits the effective permissions of named users and groups.
+Automatically created and set to the the union of relevant user 
+    and group permissions.
+Maximum permission limit.
+
+original - rwx, mask - r--, the result = r--
+rw-, r-x = r--
+
+A default ACL defines permissions inherited by newly created files and 
+    subdirectories inside a directory
+
+Owner -> Named user -> Named groups -> File's group -> Others
+The mask applies to the middle three categories, not the owner or others.
+
+What is transparent encryption? 
+An encryption zone is a directory in HDFS where files are automatically 
+    encrypted when written and decrypted when read.
+
+Encryption zone key - Encrypts the DEK. Each encryption zone has its 
+    own key.
+DEK - Data encryption key. Encrypts and decrypts the actual file. 
+    Each file has its own DEK.
+EDEK - Encrypted data encryption key. An encrypted version of DEK, 
+    stored in the namenode's file metadata.
+
+KMS is referred to as the Key Master Service.
+Responsible for:
+- Accessing the encryption zone key
+- Generating EDEKs
+- Decrypting EDEKs so clients can use the DEKs
+- Verifying client credentials before decrypting EDEKs
+
+Protected using the closest applicable Encryption Zone Key in the 
+    hierarchy

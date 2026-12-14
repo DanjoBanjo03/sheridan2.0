@@ -1,0 +1,26 @@
+Encryption
+SSL/TLS: protects data during transmission
+SSE-S3: S3 manages the keys
+SSE-KMS: AWS Key Management Service manages the keys
+SSE-C: Customer provides the keys
+Client-side: Encrypt before uploading
+
+Authentication: Who are you?
+Authorization: What can you do?
+IAM User: Individual identity 
+IAM Group: Collection of users
+IAM Role: Assumable identity with permissions
+IAM Policy: Defines allowed or denied actions
+Identity-based policy: Attached to a user, group or role
+Resource-based: Attached to a resource, such as an S3 bucket
+ACL: Basic resource access permissions
+Presigned URL: Temporary access to a specific object operation
+CORS: Allows specified cross-origin browser requests
+
+DynamoDB - NoSQL, uses tables, items and attributes with a flexible schema
+SQL Equivalent      DynamoDB
+Table               Table
+Row                 Item
+Column              Attribute
+
+Primary keys

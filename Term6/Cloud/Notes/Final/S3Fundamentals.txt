@@ -1,0 +1,42 @@
+What is Amazon S3?
+Simple Storage Service is an object storage service designed for 
+    scalability, availability, security and performance.
+
+S3 data durability is 99.999999999% (11 nines)
+
+Buckets, objects and keys
+
+Bucket      Container that stores objects
+Object      Stored file and associated metadata
+Key         Identifier of an object within a Bucket
+Region      Where the bucket is located
+metadata    Information describing an object
+
+S3 bucket naming rules
+Traditional global namespace
+Bucket names must
+ - Be between 3 and 63 characters
+ - Use lowercase letters, numbers, hyphens or periods.
+ - Start and end with a letter or number
+ - Be unique across AWS accounts within an AWS partition
+ - Not contain uppercase letters or underscores or resemble an IP address.
+
+Account Regional Namespace
+Includes the bucket prefix, AWS account ID, Region and the suffix '-an'
+
+S3 prefixes and folders
+S3 uses a flat object storage structure rather than a traditional 
+    hierarchical file system.
+
+S3 Bucket region selection
+3 considerations for choosing location for bucket
+Latency     Store data closer to users
+Cost        AWS pricing can vary by Region
+Regulatory  Data residency and compliance
+
+S3 URLS:
+Virtual-host-style URL:
+https://my-bucket.s3.us-east-1.amazonaws.com/logo.png
+
+Static website endpoint:
+http://my-bucket.s3-website-us-east-1.amazonaws.com

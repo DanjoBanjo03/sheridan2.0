@@ -1,0 +1,300 @@
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    background: #f1f5f9;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #94a3b8;
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+.cloud-label {
+    background: #1e293b;
+    color: #93c5fd;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+.subtitle {
+    color: #64748b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 26px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #334155;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.stat span {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+.stat.open {
+    border-top-color: #f59e0b;
+}
+
+.stat.progress {
+    border-top-color: #2563eb;
+}
+
+.stat.resolved {
+    border-top-color: #16a34a;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px #00000005;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin: 0 0 22px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+}
+
+form input, form textarea, form select {
+    margin-bottom: 18px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.actions, .toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    background: #2563eb;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button:hover {
+    filter: brightness(0.92);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+button.delete {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.toolbar {
+    margin-bottom: 20px;
+}
+
+.toolbar select {
+    max-width: 180px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td strong, td p {
+    overflow-wrap: anywhere;
+}
+
+td p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+td button {
+    margin: 3px;
+    padding: 8px 12px;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.medium, .open-status {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.low {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.in-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.resolved-status {
+    background: #dcfce7;
+    color: #166534;
+}
+
+#message:not(:empty) {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+#message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+#message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding: 20px 12px;
+    }
+}

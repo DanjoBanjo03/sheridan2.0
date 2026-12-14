@@ -1,0 +1,34 @@
+Ways to interact with AWS
+
+AWS Management Console: Graphical web interface
+AWS CLI: Terminal commands
+AWS SDK: Programmatic access through code
+Service API: Direct requests to AWS service 
+    endpoints
+
+AWS Command Line Interface (CLI)
+The AWS CLI allows you to manage AWS resources
+    through terminal commands instead of manually
+    using the Management Console.
+
+AWS CLI: General AWS resource management
+AWS Tools for PowerShell: AWS Management using
+    PowerShell.
+AWS SAM Local: Local serverless development and 
+    testing.
+AWS Amplify: Application development tooling
+
+CloudShell:
+- Browser-based CLI access
+- Pre-authenticated session
+- Preinstalled AWS CLI, SDKs and other tools.
+- No additional CloudShell charge
+- 1 GB of persistent storage per Region in the 
+    standard environment.
+
+Integrated Development Environment IDE:
+An IDE provides an environment for writing, testing
+    and debugging and application code.
+
+AWS IDE Toolkit, help developers integrate AWS
+    AWS services into their development env.

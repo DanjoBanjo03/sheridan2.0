@@ -1,0 +1,25 @@
+IT professional: Maintains production environments and systems.
+IT leader: Manages teams, budgets and daily operations
+DevOps: Builds and automates infrastructure.
+Cloud Architect: Designs solutions and establishes best practices.
+Developer: Writes, tests, and fixes application code.
+
+System Development Life Cycle (SDLC):
+The SDLC is a structured process for developing and maintaining the 
+    software
+
+    1. Plan: Identifies objectives
+    2. Define: Establish Requirements
+    3. Design: Create the system architecture
+    4. Develop: Write, build, and test code.
+    5. Deploy: Release into production
+    6. Maintain: Monitor, fix and improve.
+
+    Phase       Activities
+    code        Check in source code, peer reviews
+    Build       Compile code, unit tests, create container images
+    test        Integration 
+    Deploy      Release code into production
+    Maintain    Monitor production and detect errors.
+
+    

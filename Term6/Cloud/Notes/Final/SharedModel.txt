@@ -1,0 +1,28 @@
+AWS Shared Responsibility Model determines who is responsible for
+    securing different parts of the cloud environment.
+
+Two main responsibilities:
+1. AWS: Security OF the cloud - responsible for protecting the
+    underlying infrastructure that runs AWS services.
+
+    This includes physical servers, data centres, physical networking,
+        hardware and virtualization infrastructure.
+
+2. Customer: Security IN the cloud - you are responsible for securing
+    for securing what you deploy, store and configure within AWS.
+
+    This includes customer data, IAM permissions, application code,
+        security group configurations and guest operating system updates
+        on EC2.
+
+Responsibilities change depending on the service
+The more managed a service is, the less infrastructure you need to 
+    manage yourself.
+
+Responsibility      EC2         Lambda      S3
+Physical hardware   AWS         AWS         AWS
+OS Patching         Customer    AWS         AWS
+Application code    Customer    Customer    N/A
+IAM permissions     Customer    Customer    Customer
+Data Security       Customer    Customer    Customer
+

@@ -1,0 +1,18 @@
+Regions, Availability Zones and edge locations
+AWS Regions:
+A region is a separate geographical area where AWS operates infrastructure.
+
+ca-central-1 - Canada central
+us-east-1 - Northern Virginia
+us-west-2 - Oregon
+
+An Availability zone consists of one or more isolated data centres within
+    a region.
+
+Deploying across multiple AZs improves availability because if one AZ
+    experiences a failure, another can continue operating when the
+    application is configured appropriately.
+
+Edge locations deliver content closer to users to reduce network latency.
+    Commonly associated with Amazon CloudFront.
+

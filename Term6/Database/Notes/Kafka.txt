@@ -1,0 +1,85 @@
+Apache Kafka
+Distributed event streaming platform that uses a Publish/Subscribe 
+    messaging system. It was developed using Java and Scala
+
+Kafka allows different applications to send and receive messages without
+    directly communicating with each other.
+
+Producer -> Sends message to topics = Sender
+Consumer -> Reads messages from topics = Receiver
+Broker -> A Kafka server = Server
+Cluster -> Multiple Kafka Brokers = Group of servers
+Topic -> Logical organization of messages = Folder
+Partition -> A subdivision of a topic = Section of a Folder
+Offset -> Identifies a message's position within a partition.
+
+The benefit of partitioning are:
+Horizontal scalability: Adding more servers to distribute the workload
+Parallel processing: Processing data across partitions
+Distributed storage: a topic can span multiple servers
+
+Kafka stores messages persistently and allows you to configure the 
+    message retention period.
+
+Producer API - Sends/streams messages to topics in cluster.
+Consumer API - Reads messages from topics, enables applications to read.
+Connect API - Transfers data between Kafka and external systems.
+Streams API - Processes and analyzes data in real time. 
+
+Supported Languages:
+Java: org.apache.kafka:kafka-clients
+Scala: Java API
+Kotlin: Java API
+Python: kafka-python - confluent-kafka-python
+Also supported: Go, C, C+, JavaScript and PHP.
+
+Kafka Connect is used to pull data from and push data to external
+    data management systems.
+Source Connector: External system -> Kafka
+Sink Connector: Kafka -> External system
+
+Kafka Streams API: 
+Filter -> Removes unwanted records
+Mapping -> Transforms records
+Branching -> Split streams
+Aggregate -> Summarize records
+Windowing -> Process events within time windows
+
+Connect = Move data
+Streams = Process Data
+
+Filter functions [filter()]: 
+Removes unwanted records from a stream based on a condition
+WHERE clause in SQL
+
+Mapping functions
+Manipulate and transform messages inside a stream
+map() - can change key - can change value - no multiple outputs
+mapValues() - Cannot change key - Can change value - no multiple outputs
+flatMap() - Can change key - Can change Value - yes multiple outputs
+flatMapValues() - cannot change key - can change value - yes multiple outputs
+
+Denormalization an eg. of converting a record containing a list into 
+    multiple individual records.
+
+Branching (Fan Out):
+Splits one stream into multiple streams based on conditions
+Static              Dynamic
+Predetermined       Determined at runtime
+Hardcoded branches  Incoming data determines destination
+splits(),branch()   stream.to()
+
+Aggregate Functions: Summarizes incoming records real time. 
+groupByKey() - Groups by existing event key
+groupBy() - Groups by newly mapped key
+
+Aggregate Operations
+count() - Counts records
+reduce() - Combines values into a result
+aggregate() - Performs custom aggregation
+
+Windowing Functions
+Tumbling window - Fixed size, non-overlapping windows
+Hopping window - Fixed size, overlapping windows
+Sliding window - continuously moving window relative to event.
+Session Window - Groups events based on periods of activity and inactivity 

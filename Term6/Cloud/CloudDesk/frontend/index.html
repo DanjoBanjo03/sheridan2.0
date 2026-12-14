@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDesk | IT Service Desk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>CloudDesk</h1>
+        <p>IT Service Management</p>
+    </div>
+    <span class="cloud-label">AWS Serverless</span>
+</header>
+
+<main>
+    <h2>Service Desk Dashboard</h2>
+    <p class="subtitle">Create, manage and resolve IT support tickets.</p>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Total Tickets</span>
+            <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat open">
+            <span>Open</span>
+            <strong id="openCount">0</strong>
+        </div>
+        <div class="stat progress">
+            <span>In Progress</span>
+            <strong id="progressCount">0</strong>
+        </div>
+        <div class="stat resolved">
+            <span>Resolved</span>
+            <strong id="resolvedCount">0</strong>
+        </div>
+    </section>
+
+    <div id="message" role="status"></div>
+
+    <section class="panel">
+        <h2 id="formHeading">Create Ticket</h2>
+
+        <form id="ticketForm">
+            <input type="hidden" id="ticketId">
+
+            <label for="title">Ticket Title</label>
+            <input id="title" type="text"
+                   placeholder="Example: Printer offline"
+                   required maxlength="150">
+
+            <label for="description">Description</label>
+            <textarea id="description" rows="3"
+                      placeholder="Describe the issue..."
+                      required maxlength="2000"></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option>Open</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" id="submitButton">
+                    Create Ticket
+                </button>
+                <button type="button" id="cancelButton"
+                        class="secondary" hidden>
+                    Cancel Edit
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Support Tickets</h2>
+
+        <div class="toolbar">
+            <input id="search" type="search"
+                   aria-label="Search tickets"
+                   placeholder="Search tickets...">
+
+            <select id="filter" aria-label="Filter by status">
+                <option value="All">All Statuses</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+            </select>
+
+            <button id="refreshButton" class="secondary">
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ticketList"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    CloudDesk | SYST38767 Cloud Architecting
+    <p>Amazon S3 · API Gateway · Lambda · DynamoDB</p>
+</footer>
+
+</body>
+</html>

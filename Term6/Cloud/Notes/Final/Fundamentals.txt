@@ -1,0 +1,15 @@
+IAAS - Infrastructure as a Service:
+You rent computing Infrastructure but manage the operating system, 
+    applications and dependencies yourself. Eg. EC2
+
+PaaS - Platform as a Service:
+You focus on developing your application while the provider manages
+    the underlying platform. Eg. AWS Elastic Beanstalk
+
+SaaS - Software as a Service
+Compile application without managing its underlying infrastructure or
+    software development. Eg. Gmail or Microsoft 365
+
+FaaS - Function as a Service
+You provide individual functions that execute response to events without
+    managing servers. Eg. Lambda

@@ -1,0 +1,69 @@
+Software Development Kit
+AWS SDKs provide libraries that allow developers to interact with 
+    AWS services directly from their application code.
+
+Programming language        SDK
+Python                      Boto3
+Java                        AWS SDK for Java
+JavaScript                  AWS SDK for JavaScript
+C++                         AWS SDK for C++
+C#                          AWS SDK for .NET
+Go                          AWS SDK for Go
+
+An endpoint is a URL that acts as an entry point
+    for a web service.
+
+Boto3: Client API vs Resource API
+        
+Client API - Low Level
+
+        boto3.client('s3')
+ 
+ - One method per service operation
+ - Returns structured data such as dictionaries
+ - provides direct access to service operations
+
+Resource API - High Level
+
+        boto3.resource('s3')
+
+ - Object-oriented interface
+ - Higher-level abstraction
+ - Represents AWS resources as objectives
+
+Specifying AWS Regions:
+You can explicitly specify a Region when creating a service client.
+    
+                                or
+
+The default region can be specified in the AWS configuration file.
+
+Error handling: 
+Status code     Meaning             Typical action
+2xx             Successful request  Continue
+400 series      Client Error        Handle or correct request
+500 Series      Server error        Retry when appropriate
+
+Common examples:
+200     Ok
+400     Bad request
+403     Forbidden
+404     Not Found
+500     Internal Server Error
+503     Service Unavailable
+
+Error - Container for error details
+Code - Identifies the error details
+Message - Describes the error
+Resource - Resource involved
+RequestId - Identifies the associated request
+
+Amazon Q Developer
+ Generative AI-powered coding assistant that helps developers throughout
+    the software development lifecycle
+
+ It can generate and explain code, create unit tests, scan for security
+    vulnerabilities
+
+ It assists developers rather than replacing services like EC2, Lambda,
+    or transform.
